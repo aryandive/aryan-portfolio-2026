@@ -1,0 +1,26 @@
+---
+title: "Zero Hand-Holding, Remote Production: Inside My Year at a Small IT Startup (PS Infotech)"
+date: "2026-12-08"
+summary: "What shipping real client features remotely at PS Infotech taught me about Next.js, FastAPI, PostgreSQL edge cases, and owning bugs when nobody is sitting next to you."
+---
+
+Big companies give junior engineers months of onboarding docs and sandboxed tickets. A small IT startup hands you a repository, a deadline, and a remote Slack/Git channel—and expects things to work in production.
+
+Working remotely as a Full-Stack Software Engineer at **PS Infotech** compressed years of trial-and-error into twelve months of real delivery.
+
+## Remote Means Radical Ownership
+
+When you work remotely in a lean team, there is no senior engineer leaning over your shoulder to spot a missing database index or a broken auth redirect. Either your code holds up under real users, or the bug lands right back in your lap.
+
+Day to day, that meant owning the full vertical slice:
+
+- **Frontend State & UI:** Building responsive React and Next.js interfaces in strict TypeScript without letting client state drift out of sync with the server.
+- **Backend APIs:** Writing RESTful services in Python/FastAPI and TypeScript with strict input/output validation so bad payloads fail loudly at the boundary.
+- **Database Discipline:** Designing normalized PostgreSQL schemas and diagnosing slow queries before they bottlenecked user flows.
+- **CI/CD & Edge Cases:** Tracking down authentication bugs, latency spikes, and build failures across Git workflows.
+
+## What Small Teams Teach That Tutorials Never Will
+
+Tutorials never teach you how to debug an edge case that only triggers in production after a third-party auth callback fails on mobile Safari. Small startups force you to read stack traces carefully, write defensive code, and communicate clearly over async channels when something breaks.
+
+Shipping remotely at PS Infotech turned "knowing frameworks" into knowing how to carry software across the finish line under real constraints.

@@ -1,0 +1,36 @@
+---
+title: "Models Don't Fail in Notebooks — They Fail in Production: Why I Switched to MLOps"
+date: "2026-11-28"
+summary: "Training a model in Jupyter was never the hard part. Curiosity about what actually breaks between a .pkl file and a live Docker container pulled me into MLOps."
+---
+
+Everyone gets excited about training loops and accuracy curves inside a notebook. Almost nobody talks about what happens five minutes after you export the weights and try to put an inference endpoint in front of real traffic.
+
+That gap is what pulled me into MLOps. It wasn't a calculated career pivot—it was pure curiosity and a hunger to understand the entire machine, not just the math layer sitting on top of it.
+
+## The Illusion of "It Works in Jupyter"
+
+When I started working through machine learning and NLP pipelines, getting a model to converge felt like the finish line. Then I tried serving models behind real APIs and immediately ran into the real engineering problems:
+
+- **Dependency drift:** Python packages that behave on one machine silently break inside another environment.
+- **Container bloat:** Naive Docker images balloon into multi-gigabyte artifacts that stall CI/CD deployments.
+- **Unstructured outputs:** Vision and language models returning malformed JSON the second an edge-case input hits the endpoint.
+- **Latency budgets:** Synchronous inference blocking API workers instead of streaming or caching asynchronously.
+
+## Thinking Like a Systems Engineer
+
+Coming from Electronics & Computer Engineering, I'm wired to ask what happens at the hardware and transport boundary. A model without deterministic I/O contracts, reproducible containers, and automated pipelines isn't a product—it's a fragile demo.
+
+That curiosity pushed me toward building projects like `DockerForMLOps` (multi-stage Docker builds and reproducible serving environments) and enforcing strict JSON Schema validation at FastAPI boundaries in `Agri-AI`.
+
+```dockerfile
+# Multi-stage thinking: keep build tooling out of the runtime container
+FROM python:3.11-slim AS runtime
+WORKDIR /app
+COPY --from=builder /wheels /wheels
+RUN pip install --no-cache-dir /wheels/*
+```
+
+## Hunger Over Hype
+
+I didn't switch toward MLOps because it sounded trendy. I moved toward it because stopping at `model.predict()` left half the system unexplained. Once you start asking *how* things stay alive in production, you don't go back to notebooks.

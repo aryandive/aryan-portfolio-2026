@@ -1,41 +1,50 @@
-// Next.js Link needs to be default imported
-import NextLink from 'next/link';
+import NextLink from "next/link";
 
 type FilterNavProps = {
   currentCategory: string | undefined;
 };
 
-export default function FilterNav({ currentCategory }: FilterNavProps) {
-  const getFilterStyles = (filterCategory: string | undefined) => {
-    // If filterCategory matches currentCategory (or both are undefined)
-    const isActive =
-      currentCategory === filterCategory ||
-      (currentCategory === undefined && filterCategory === undefined);
+const FILTER_TABS: Array<{
+  label: string;
+  key: string | undefined;
+  href: string;
+}> = [
+  { label: "ALL PROJECTS", key: undefined, href: "/" },
+  { label: "CLOUD & SAAS", key: "cloud", href: "/?category=cloud" },
+  { label: "HARDWARE & ECE", key: "hardware", href: "/?category=hardware" },
+  { label: "WEB DEVELOPMENT", key: "web", href: "/?category=web" },
+  { label: "SOCIAL IMPACT", key: "social", href: "/?category=social" },
+  { label: "AI & DATA", key: "ai", href: "/?category=ai" },
+  { label: "DEVOPS", key: "devops", href: "/?category=devops" },
+];
 
-    if (isActive) {
-      return "text-white border-b-2 border-white pb-4 -mb-[17px] transition-colors uppercase font-semibold";
-    }
-    return "text-zinc-600 hover:text-zinc-300 pb-4 -mb-[17px] transition-colors uppercase font-semibold";
-  };
+export default function FilterNav({ currentCategory }: FilterNavProps) {
+  const normalizedCurrent = currentCategory?.toLowerCase();
 
   return (
-    <div className="flex flex-wrap gap-6 mb-10 border-b border-zinc-800 pb-4 text-sm tracking-wide">
-      <NextLink href="/" className={getFilterStyles(undefined)}>
-        All Projects
-      </NextLink>
-      <NextLink href="/?category=cloud" className={getFilterStyles("cloud")}>
-        Cloud & SaaS
-      </NextLink>
-      <NextLink href="/?category=hardware" className={getFilterStyles("hardware")}>
-        Hardware & ECE
-      </NextLink>
-      {/* Visual only elements mimicking the pipeline state as per blueprint */}
-      <div className={getFilterStyles("social") + " opacity-50 cursor-not-allowed"} title="Pipeline feature">
-        Social Impact
-      </div>
-      <div className={getFilterStyles("ai") + " opacity-50 cursor-not-allowed"} title="Pipeline feature">
-        AI & Data
-      </div>
-    </div>
+    <nav
+      aria-label="Project category filters"
+      className="flex flex-wrap gap-2 sm:gap-2.5 mb-8 border-b border-zinc-800 pb-6 text-xs tracking-wider"
+    >
+      {FILTER_TABS.map((tab) => {
+        const isActive =
+          normalizedCurrent === tab.key ||
+          (normalizedCurrent === undefined && tab.key === undefined);
+
+        return (
+          <NextLink
+            key={tab.label}
+            href={tab.href}
+            className={
+              isActive
+                ? "inline-flex items-center min-h-[44px] px-3 border border-white bg-white text-black uppercase font-semibold transition-colors"
+                : "inline-flex items-center min-h-[44px] px-3 border border-zinc-800 bg-black text-zinc-400 hover:border-white hover:text-white focus-visible:border-white focus-visible:text-white focus-visible:outline-none uppercase font-semibold transition-colors"
+            }
+          >
+            {tab.label}
+          </NextLink>
+        );
+      })}
+    </nav>
   );
 }
